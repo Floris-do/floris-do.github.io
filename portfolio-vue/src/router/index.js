@@ -23,6 +23,12 @@ const router = createRouter({
       component: () => import('../views/MentionsLegalesView.vue'),
       meta: { titre: `Mentions légales | ${TITRE_SITE}`, sansHeader: true },
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'introuvable',
+      component: () => import('../views/IntrouvableView.vue'),
+      meta: { titre: `Page introuvable | ${TITRE_SITE}` },
+    },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {

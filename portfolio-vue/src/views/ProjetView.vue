@@ -4,8 +4,8 @@ import { useRoute } from 'vue-router'
 import ProjetEntete from '@/components/ProjetEntete.vue'
 import ProjetSections from '@/components/ProjetSections.vue'
 import CarrouselImages from '@/components/CarrouselImages.vue'
+import MessageIntrouvable from '@/components/MessageIntrouvable.vue'
 import ProjetSuite from '@/components/ProjetSuite.vue'
-import flecheDroite from '@/assets/icons/fleches/fleche-d.svg'
 import projets from '@/data/liste-projets.json'
 
 const route = useRoute()
@@ -33,18 +33,13 @@ watch(
       <ProjetSuite :projets="projets" />
     </article>
 
-    <section v-else class="detail-introuvable panneau-verre">
-      <h1>Projet introuvable</h1>
-      <p>
-        Aucun projet ne correspond à « {{ route.params.id }} ». Il a peut-être été déplacé ou
-        renommé.
-      </p>
-      <div class="boutons">
-        <RouterLink class="bouton bouton--principal" to="/#projets">
-          Retour aux projets <img class="icone" :src="flecheDroite" alt="" />
-        </RouterLink>
-      </div>
-    </section>
+    <MessageIntrouvable
+      v-else
+      titre="Projet introuvable"
+      :message="`Aucun projet ne correspond à « ${route.params.id} ». Il a peut-être été déplacé ou renommé.`"
+      lien="/#projets"
+      libelle-lien="Retour aux projets"
+    />
   </main>
 </template>
 
@@ -69,25 +64,6 @@ watch(
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-.detail-introuvable {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-  margin-bottom: var(--section-gap);
-  padding: var(--panel-padding-xl);
-
-  & h1 {
-    font-size: var(--title-size-section);
-    line-height: 1.05;
-  }
-
-  & p {
-    line-height: 1.65;
-    color: var(--teal-dark);
   }
 }
 
