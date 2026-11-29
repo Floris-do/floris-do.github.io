@@ -1,5 +1,5 @@
 <script setup>
-defineProps({
+const props = defineProps({
   projets: {
     type: Array,
     required: true
@@ -11,10 +11,37 @@ defineProps({
 })
 
 const emit = defineEmits(['changer'])
+
+function auClavier(evenement) {
+  const dernier = props.projets.length - 1
+  let cible
+
+  switch (evenement.key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      cible = props.actif === dernier ? 0 : props.actif + 1
+      break
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      cible = props.actif === 0 ? dernier : props.actif - 1
+      break
+    case 'Home':
+      cible = 0
+      break
+    case 'End':
+      cible = dernier
+      break
+    default:
+      return
+  }
+  evenement.preventDefault()
+  emit('changer', cible)
+  document.getElementById(`projets-onglet-${cible}`).focus()
+}
 </script>
 
 <template>
-  <div class="projets-onglets" role="tablist" aria-label="Choix du projet">
+  <div class="projets-onglets" role="tablist" aria-label="Choix du projet" @keydown="auClavier">
     <button
       v-for="(projet, index) in projets"
       :key="projet.id"

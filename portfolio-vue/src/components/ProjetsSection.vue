@@ -17,7 +17,7 @@ const actif = ref(0)
     <div class="projets-fenetre panneau-verre">
       <ProjetsOnglets :projets="projets" :actif="actif" @changer="actif = $event" />
 
-      <div class="projets-panneau" id="projets-panneau" role="tabpanel" tabindex="0">
+      <div class="projets-panneau" id="projets-panneau" role="tabpanel" tabindex="0" :aria-labelledby="`projets-onglet-${actif}`">
         <ProjetApercu
           :key="projets[actif].id"
           :projet="projets[actif]"
