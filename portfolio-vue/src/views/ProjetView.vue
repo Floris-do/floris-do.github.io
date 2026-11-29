@@ -3,6 +3,8 @@ import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ProjetEntete from '@/components/ProjetEntete.vue'
 import ProjetSections from '@/components/ProjetSections.vue'
+import CarrouselImages from '@/components/CarrouselImages.vue'
+import ProjetSuite from '@/components/ProjetSuite.vue'
 import flecheDroite from '@/assets/icons/fleches/fleche-d.svg'
 import projets from '@/data/liste-projets.json'
 
@@ -26,7 +28,9 @@ watch(
   <main>
     <article v-if="projet" :key="projet.id" class="detail">
       <ProjetEntete :projet="projet" :numero="index + 1" :total="projets.length" />
+      <CarrouselImages :images="projet.images" />
       <ProjetSections :sections="projet.sections" />
+      <ProjetSuite :projets="projets" />
     </article>
 
     <section v-else class="detail-introuvable panneau-verre">
