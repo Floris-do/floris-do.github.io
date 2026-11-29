@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ExerciceView from '../views/ExerciceView.vue'
 
+const TITRE_SITE = 'Portfolio Floris Doreau'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -9,16 +11,24 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      meta: { titre: TITRE_SITE },
+    },
+    {
+      path: '/projet/:id',
+      name: 'projet',
+      component: () => import('../views/ProjetView.vue'),
     },
     {
       path: '/exercice',
       name: 'exercice',
       component: ExerciceView,
+      meta: { titre: `Exercice | ${TITRE_SITE}` },
     },
     {
       path: '/mentions-legales',
       name: 'mentions-legales',
       component: () => import('../views/MentionsLegalesView.vue'),
+      meta: { titre: `Mentions légales | ${TITRE_SITE}` },
     },
   ],
   scrollBehavior(to, from, savedPosition) {
@@ -30,6 +40,12 @@ const router = createRouter({
     }
     return { top: 0 }
   },
+})
+
+router.afterEach((to) => {
+  if (to.meta.titre) {
+    document.title = to.meta.titre
+  }
 })
 
 export default router

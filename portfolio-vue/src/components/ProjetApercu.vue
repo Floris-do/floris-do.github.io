@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { deuxChiffres } from '@/utils/formatage'
 import PastillesListe from '@/components/PastillesListe.vue'
 import EncadreInfos from '@/components/EncadreInfos.vue'
 import flecheDroite from '@/assets/icons/fleches/fleche-d.svg'
@@ -18,10 +19,6 @@ const props = defineProps({
     required: true
   },
 })
-
-function deuxChiffres(nombre) {
-  return String(nombre).padStart(2, '0')
-}
 
 const lignesMeta = computed(() => {
   const lignes = [
