@@ -51,7 +51,7 @@ const emit = defineEmits(['quitter'])
 
     <p class="form-error" :id="`${id}-error`" role="alert">
       <template v-if="erreur">
-        <img class="icone" :src="iconeErreur"/>
+        <img class="icone" :src="iconeErreur" alt=""/>
         {{ erreur }}
       </template>
     </p>
