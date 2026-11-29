@@ -67,8 +67,8 @@ header {
   z-index: 1000;
 
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 
   border: 1px solid var(--glass-border);
   border-top: none;

@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import ExerciceView from '../views/ExerciceView.vue'
 
 const TITRE_SITE = 'Portfolio Floris Doreau'
 
@@ -17,12 +16,6 @@ const router = createRouter({
       path: '/projet/:id',
       name: 'projet',
       component: () => import('../views/ProjetView.vue'),
-    },
-    {
-      path: '/exercice',
-      name: 'exercice',
-      component: ExerciceView,
-      meta: { titre: `Exercice | ${TITRE_SITE}` },
     },
     {
       path: '/mentions-legales',
