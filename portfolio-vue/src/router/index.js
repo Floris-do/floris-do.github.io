@@ -28,7 +28,7 @@ const router = createRouter({
       path: '/mentions-legales',
       name: 'mentions-legales',
       component: () => import('../views/MentionsLegalesView.vue'),
-      meta: { titre: `Mentions légales | ${TITRE_SITE}` },
+      meta: { titre: `Mentions légales | ${TITRE_SITE}`, sansHeader: true },
     },
   ],
   scrollBehavior(to, from, savedPosition) {

@@ -1,6 +1,15 @@
+<script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const surMentions = computed(() => route.name === 'mentions-legales')
+</script>
+
 <template>
   <footer>
-    <RouterLink to="/mentions-legales">Mentions légales</RouterLink>
+    <RouterLink v-if="surMentions" to="/">Revenir au portfolio</RouterLink>
+    <RouterLink v-else to="/mentions-legales">Mentions légales</RouterLink>
   </footer>
 </template>
 
